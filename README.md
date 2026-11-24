@@ -25,7 +25,7 @@ Spring Boot 4 + PostgreSQL، والواجهة HTML و JavaScript عادي بدو
 
 ## تعديل ملفات الـ CSS والـ JavaScript
 
-الصفحات بتحمّل `js/app.js?v=3` و `css/app.css?v=3`. إذا عدّلت أي واحد منهم، زيد الرقم (`v=4`…) بالصفحات الثلاث (`login.html` و `player.html` و `admin.html`)، وإلا سفاري على الآيفون ممكن يضل يستخدم النسخة القديمة.
+الصفحات بتحمّل `js/app.js?v=4` و `css/app.css?v=4`، وبأول `js/app.js` في `APP_VERSION = '4'`. إذا عدّلت أي صفحة أو ملف CSS أو JavaScript، زيد الرقم (`5`…) بالأماكن الأربعة: الصفحات الثلاث (`login.html` و `player.html` و `admin.html`) و `APP_VERSION`. وإلا الجوالات ممكن تضل تستخدم النسخة القديمة.
 
 ## التشغيل محلياً
 

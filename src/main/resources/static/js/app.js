@@ -21,6 +21,10 @@ class ApiError extends Error {
 // ---------------------------------------------------------------- sign-in key
 // The server gives a key at login; we keep it on the phone and send it with every request.
 // (No cookies: Safari on iPhone didn't keep the sign-in cookie.)
+// Bump together with the ?v= numbers in the three pages. Page links carry it so phones never
+// reuse an old saved copy of a page.
+const APP_VERSION = '4';
+
 const TOKEN_KEY = 'nfcAuthToken';
 let memoryToken = null;
 
@@ -39,7 +43,13 @@ let memoryToken = null;
 /** Go to another page of the site without losing the sign-in, even when storage is blocked. */
 function goTo(page) {
     const token = getToken();
-    location.replace(token ? `${page}#t=${token}` : page);
+    const url = `${page}?v=${APP_VERSION}`;
+    location.replace(token ? `${url}#t=${token}` : url);
+}
+
+/** The login page, told not to auto-redirect (so it can never loop). */
+function goToLogin() {
+    location.replace(`login.html?out&v=${APP_VERSION}`);
 }
 
 function getToken() {
@@ -85,7 +95,7 @@ async function api(method, path, body, { allow401 = false } = {}) {
         if (res.status === 401 && !allow401) {
             setToken(null);
             // "?out" tells the login page not to redirect again, so it can never loop
-            location.replace('login.html?out');
+            goToLogin();
         }
         throw new ApiError(res.status, data?.error || 'صار خطأ، جرّب مرة ثانية', data?.code);
     }
@@ -220,7 +230,7 @@ function voteListHtml(g, meId) {
 async function logout() {
     try { await api('POST', '/api/auth/logout', undefined, { allow401: true }); } catch { /* ignore */ }
     setToken(null);
-    location.replace('login.html?out');
+    goToLogin();
 }
 
 function storageGet(key) {

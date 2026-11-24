@@ -21,6 +21,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new AuthInterceptor(currentUser)).addPathPatterns("/api/**");
+        registry.addInterceptor(new NoCacheForPagesInterceptor()).addPathPatterns("/", "/*.html");
     }
 
     @Override

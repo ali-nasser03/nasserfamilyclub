@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#161616">
     <title>الإدارة - نادي عائلة ناصر</title>
     <link rel="icon" href="logo.jpg">
-    <link rel="stylesheet" href="css/app.css?v=3">
+    <link rel="stylesheet" href="css/app.css?v=4">
 </head>
 <body>
 
@@ -89,7 +89,7 @@
     </section>
 </main>
 
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 <script>
     let overview = null;
     let selectedMonth = '';
@@ -150,7 +150,8 @@
 
     // ---------------------------------------------------------------- WhatsApp sharing
     // Opens WhatsApp with the message ready; the admin picks the family group and sends.
-    const SITE_URL = location.origin + '/';
+    // Versioned so phones holding an old copy of the site still open the current one
+    const SITE_URL = `${location.origin}/login.html?v=${APP_VERSION}`;
 
     /**
      * Phone: opens the phone's share menu (pick WhatsApp, then the group).
