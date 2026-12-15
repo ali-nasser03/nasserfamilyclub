@@ -51,7 +51,7 @@ public class MatchService {
     @Transactional
     public MatchDto create(CreateMatchRequest request) {
         if (!request.dateTime().isAfter(clock.now())) {
-            throw ApiException.badRequest("موعد المباراة لازم يكون بالمستقبل");
+            throw ApiException.badRequest("بتتهبل يا محمود!! انتبه عالتاريخ");
         }
 
         // Only one open match at a time. Old matches keep their votes as history.

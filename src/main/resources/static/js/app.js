@@ -174,7 +174,7 @@ function shieldHtml(match, emptyText) {
     if (!match) {
         return `
             <div class="shield empty"><div class="shield-in">
-                <p class="day">ما في مباراة هلأ</p>
+                <p class="day">لسا ما في حجز</p>
                 <p>${esc(emptyText)}</p>
             </div></div>`;
     }
